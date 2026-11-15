@@ -3,6 +3,14 @@ import AdCreativeCaseStudy from "./AdCreativeCaseStudy";
 
 const designProjects = [
   {
+    name: "Aether",
+    type: "Brand website · Motion",
+    description: "A fictional creative workspace with an interactive light beam, a visual identity, and motion that carries through the site.",
+    image: "/aether-preview.png",
+    url: "https://piyush-rive-demos.auto-labs.chatgpt.site/aether",
+    tags: ["Web design", "Visual identity", "Rive"],
+  },
+  {
     name: "Loop",
     type: "SaaS website · Motion",
     description: "A dark, editorial landing page for a learning product, pairing a clear visual system with motion-led storytelling.",
@@ -50,7 +58,7 @@ const DesignWorkSection: React.FC = () => (
               {project.video ? (
                 <video src={project.video} poster={project.image} autoPlay muted loop playsInline aria-label={`${project.name} design walkthrough`} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
               ) : (
-                <img src={project.image} alt={`${project.name} website design`} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" />
+                <img src={project.image} alt={`${project.name} website design`} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]" />
               )}
             </div>
             <div className="mt-4 flex flex-wrap gap-1.5">
@@ -61,6 +69,7 @@ const DesignWorkSection: React.FC = () => (
               <span className="text-right text-xs text-zinc-500">{project.type}</span>
             </div>
             <p className="mt-2 text-sm leading-6 text-zinc-600">{project.description}</p>
+            {project.url && <a href={project.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-semibold underline underline-offset-4">Visit Aether ↗</a>}
           </article>
         ))}
       </div>

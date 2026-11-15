@@ -5,6 +5,7 @@ export interface Project {
   shortDescription: string;
   fullDescription: string;
   image: string;
+  screenshots?: { src: string; alt: string }[];
   video?: string;
   problemStatement: string;
   solution: string;

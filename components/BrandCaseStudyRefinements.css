@@ -1,0 +1,159 @@
+/* Shared editorial grid and readable type, scoped to the Aether concept. */
+.aether-page {
+  --content-width: min(1280px, 88%);
+  --section-space: clamp(64px, 7vw, 100px);
+  --body-copy: #d0c3df;
+  --helper-copy: #bfaed0;
+}
+.aether-page :is(.aether-experience,.aether-approach,.atmosphere-services,.aether-process,.aether-faq,.aether-inquiry) {
+  width: var(--content-width);
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+  scroll-margin-top: 112px;
+}
+.aether-page :is(.aether-approach,.atmosphere-services,.aether-process,.aether-faq,.aether-inquiry) {
+  padding-block: calc(var(--section-space) / 2);
+}
+.aether-nav,.aether-footer { padding-inline: max(6%, calc((100% - 1280px)/2)); }
+.aether-page .aether-description { font-size: clamp(16px,1.05vw,21px); }
+.aether-page :is(.aether-eyebrow,.aether-interaction-hint) { font-size: 13px; }
+.aether-section-label { font-size:14px;line-height:1.5;letter-spacing:.12em;color:var(--helper-copy);margin:0 0 22px; }
+.aether-experience { margin-top:24px; }
+.aether-browser-bar { font-size:14px;color:#c9b9d9;padding:16px 22px; }
+.aether-app-main { padding:32px; }
+.aether-app-heading p,.aether-card-kicker,.aether-feature-card>p { font-size:13px;color:#dcc1f1;letter-spacing:.09em; }
+.aether-member,.aether-card-tag,.aether-app-bottom,.aether-project-card>p { font-size:14px;line-height:1.65;color:#d4c2e2; }
+.aether-feature-card h3 { font-size:clamp(28px,2.6vw,40px); }
+.aether-project-card h3 { font-size:clamp(25px,2.2vw,34px); }
+.aether-app-bottom { padding-top:24px; }
+.aether-avatars span { font-size:13px;width:36px;height:36px;color:#fff; }
+.aether-avatar { font-size:14px; }
+.aether-project-meta { gap:28px;margin-top:32px;padding-bottom:0;border-bottom:0; }
+.aether-project-meta dt { font-size:13px;letter-spacing:.08em;color:var(--helper-copy); }
+.aether-project-meta dd { margin:10px 0 0;font-size:16px;line-height:1.6;color:#ece2f6; }
+
+.aether-approach { align-items:start;gap:clamp(40px,7vw,100px);border-bottom:1px solid var(--line); }
+.aether-approach-intro>p { font-size:18px;line-height:1.65;color:var(--body-copy);max-width:390px;margin-top:28px; }
+.aether-disciplines { list-style:none;display:flex;flex-wrap:wrap;flex-direction:row;gap:10px;margin-top:32px;padding:0; }
+.aether-disciplines li { font-size:14px;line-height:1.5;padding:9px 12px;border:1px solid #a581c43b;border-radius:6px;color:#d9c5e9; }
+.aether-case-story { display:grid;gap:28px; }
+.aether-case-story h3 { font-size:18px;font-weight:500;color:#f4eaff;margin:0 0 10px; }
+.aether-case-story article>p { font-size:16px;line-height:1.75;color:var(--body-copy);margin:0; }
+.aether-approach .aether-case-story>.aether-concept-note { font-size:14px;line-height:1.65;color:var(--helper-copy);margin:0;padding-top:22px;border-top:1px solid var(--line); }
+
+/* Keep both cards under 400px and align the heading and cards to one edge. */
+.atmosphere-services-heading { max-width:850px;margin-bottom:40px; }
+.atmosphere-services-heading h2 { font-size:clamp(34px,4.3vw,64px);line-height:1.15;font-weight:500;letter-spacing:-.035em;margin:0 0 18px; }
+.atmosphere-services-heading>p { font-size:16px;line-height:1.65;color:var(--body-copy); }
+.atmosphere-cards-grid { justify-content:start;gap:clamp(24px,4vw,56px); }
+.atmosphere-card { height:560px;max-height:634px;aspect-ratio:auto; }
+.atmosphere-card-content { display:grid;grid-template-rows:72px 52px 72px 50px 44px;gap:12px;padding:32px; }
+.atmosphere-card h3 { font-size:30px;line-height:1.2;margin:0;letter-spacing:-.035em; }
+.atmosphere-card-content>p { font-size:16px;line-height:1.55;letter-spacing:-.015em;margin:0;color:#d0bfdf; }
+.atmosphere-card-includes { list-style:none;padding:0;margin:0;color:#e0ceed;font-size:14px;line-height:24px; }
+.atmosphere-card-includes li:before { content:'·';margin-right:9px;color:#c5a0e5; }
+.atmosphere-card-content>.atmosphere-card-outcome { font-size:16px;color:#f2e9fa; }
+.atmosphere-card-content>button { font-size:16px;line-height:1.5;justify-self:start;align-self:start;gap:14px;min-height:44px;margin:0;padding-bottom:7px; }
+.atmosphere-service-dialog>p:not(.atmosphere-services-eyebrow),.atmosphere-service-dialog>a { font-size:16px; }
+
+.process-section-heading { align-items:flex-start; }
+.process-section-heading>p { font-size:16px;line-height:1.7;padding-top:7px;color:var(--body-copy); }
+.process-interaction-hint { display:block;margin-top:18px;color:var(--helper-copy);font-size:14px;line-height:1.6; }
+.process-step { color:#c4b3d2; }
+.process-step-text>span { font-size:14px;line-height:1.65;color:#bfadd0; }
+.process-step.is-selected .process-step-text>span { color:#dfc9ef; }
+.process-step-number { font-size:13px;color:#bea0d3; }
+.process-step:hover .process-step-text strong { color:#f6eaff; }
+.process-stage-label { font-size:14px; }
+.process-detail-copy>p,.process-outcome>p { font-size:16px;line-height:1.7;color:var(--body-copy); }
+.process-next { font-size:16px;min-height:48px;color:#e2c3f7; }
+.process-next:hover { color:#fff;border-top-color:#c59ce3; }
+
+.aether-faq { grid-template-columns:.85fr 1.15fr; }
+.faq-intro>p,.faq-answer p { font-size:16px;line-height:1.75;color:var(--body-copy); }
+.faq-intro>a { font-size:16px;min-height:44px;color:#e0c3f2; }
+.faq-item h3>button { justify-content:flex-start;gap:18px;font-size:18px;line-height:1.6;padding:26px 18px;color:#e5d8ef; }
+.faq-item h3>button>svg { order:-1;color:#dcc0f0; }
+.faq-item:hover { background:#a254d30d; }
+.faq-answer { padding:0 28px 28px 56px; }
+
+.aether-inquiry { display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,7vw,100px);border-top:1px solid var(--line); }
+.inquiry-intro h2 { font-size:clamp(40px,4.1vw,66px);line-height:1.13;letter-spacing:-.04em;font-weight:500;margin:0; }
+.inquiry-intro>p:not(.aether-section-label) { font-size:16px;line-height:1.75;color:var(--body-copy);max-width:400px;margin:28px 0; }
+.aether-page .aether-text-link { display:inline-flex;gap:12px;align-items:center;color:#e0c5f4;font-size:16px;line-height:1.5;min-height:44px;border-bottom:1px solid #9270ad;padding-bottom:6px; }
+.aether-page .aether-text-link:hover { color:#fff;border-bottom-color:#ead3fb; }
+.inquiry-intro>.inquiry-email { overflow-wrap:anywhere;font-size:14px!important;margin-top:12px!important;color:var(--helper-copy)!important; }
+.inquiry-form { display:grid;gap:22px; }
+.inquiry-fields { display:grid;grid-template-columns:1fr 1fr;gap:20px; }
+.inquiry-form label { display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.6;color:#dac8e8; }
+.inquiry-form :is(input,select,textarea) { width:100%;min-height:48px;border:1px solid #9a75b45c;border-radius:8px;background:#100b19;color:#f6edfc;padding:13px 14px;font:inherit;font-size:16px; }
+.inquiry-form textarea { resize:vertical;min-height:140px; }
+.inquiry-form textarea::placeholder { color:#b3a1c4; }
+.inquiry-form :is(input,select,textarea):focus-visible { outline:2px solid #c599ef;outline-offset:3px; }
+.inquiry-submit { display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px; }
+.aether-primary-action { display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:48px;padding:14px 22px;font:inherit;font-size:16px;font-weight:600;background:#dfc9ff;color:#241431;border:1px solid #edddff;border-radius:30px;cursor:pointer; }
+.aether-primary-action:hover { background:#f0e3ff; }
+.aether-primary-action:focus-visible { outline:2px solid #c599ef;outline-offset:4px; }
+.inquiry-submit>p { font-size:14px;color:var(--helper-copy);line-height:1.6; }
+.aether-footer { padding-block:32px;gap:24px; }
+.aether-footer>div>p { font-size:14px;line-height:1.6;color:var(--helper-copy);margin-top:12px; }
+.aether-page .aether-footer>a.aether-text-link { font-size:14px;color:#e0c5f4; }
+.atmosphere-service-dialog .atmosphere-services-eyebrow { font-size:13px; }
+.aether-project-card>p { font-size:16px; }
+
+@media(max-width:1000px) {
+  .aether-app-heading { align-items:flex-start; }
+  .aether-member { display:none; }
+  .aether-app-bottom { flex-wrap:wrap; }
+  .aether-approach { gap:40px; }
+  .process-section-heading>p { max-width:none; }
+  .atmosphere-card-content { padding:28px; }
+  .atmosphere-card h3 { font-size:28px; }
+  .aether-faq { grid-template-columns:1fr;gap:36px; }
+  .aether-inquiry { gap:40px; }
+  .aether-footer { flex-wrap:wrap; }
+}
+@media(max-width:700px) {
+  .aether-page { --content-width:calc(100% - 48px);--section-space:64px; }
+  .aether-nav,.aether-footer { padding-inline:24px; }
+  .aether-nav nav { font-size:13px;gap:16px; }
+  .aether-experience { margin-top:24px; }
+  .aether-browser-bar { font-size:13px;padding:12px; }
+  .aether-app-sidebar { width:42px; }
+  .aether-app-main { padding:22px 18px; }
+  .aether-app-heading p,.aether-card-kicker,.aether-feature-card>p { font-size:13px;letter-spacing:.035em; }
+  .aether-app-heading h2 { font-size:24px;line-height:1.4; }
+  .aether-app-grid { grid-template-columns:1fr; }
+  .aether-project-card { display:block; }
+  .aether-feature-card,.aether-project-card { padding:22px;min-height:250px; }
+  .aether-feature-card h3 { font-size:28px; }
+  .aether-card-tag,.aether-app-bottom,.aether-project-card>p { font-size:14px; }
+  .aether-project-meta { grid-template-columns:1fr 1fr;gap:24px 18px;padding:0; }
+  .aether-project-meta dt { font-size:13px;letter-spacing:.04em; }
+  .aether-approach { grid-template-columns:1fr;gap:36px; }
+  .aether-approach h2 { font-size:44px; }
+  .atmosphere-services-heading { margin-bottom:32px; }
+  .atmosphere-card { height:560px; }
+  .atmosphere-card-content { padding:28px;grid-template-rows:72px 52px 72px 50px 44px; }
+  .process-step-text>span { font-size:14px; }
+  .process-section-heading h2 { font-size:40px; }
+  .process-section-heading>p { font-size:16px; }
+  .process-next { font-size:16px; }
+  .faq-item h3>button { font-size:18px;padding:24px 8px;gap:14px; }
+  .faq-answer { padding:0 8px 26px 42px; }
+  .aether-inquiry { grid-template-columns:1fr; }
+  .inquiry-fields { grid-template-columns:1fr; }
+  .inquiry-intro h2 { font-size:42px; }
+  .aether-footer { align-items:flex-start;flex-direction:column; }
+  .aether-footer .aether-logo { font-size:21px; }
+}
+@media(max-width:380px) {
+  .aether-page { --content-width:calc(100% - 32px); }
+  .aether-nav,.aether-footer { padding-inline:16px; }
+  .aether-nav nav { gap:10px;font-size:12px; }
+  .atmosphere-card-content { padding:24px; }
+  .atmosphere-card h3 { font-size:26px; }
+  .aether-app-main { padding:20px 14px; }
+  .aether-project-meta { grid-template-columns:1fr; }
+}

@@ -57,6 +57,9 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
             )}
           </div>
 
+          {project.screenshots?.map(({ src, alt }) => (
+            <img key={src} src={src} alt={alt} loading="lazy" className="w-full rounded-[24px] border border-zinc-200" />
+          ))}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="md:col-span-2 space-y-8">
               <section className="rounded-[24px] border border-zinc-200 bg-white p-6">

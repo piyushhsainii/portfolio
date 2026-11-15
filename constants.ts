@@ -50,6 +50,21 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    id: "casino-rooms",
+    title: "Casino Rooms",
+    type: "Multiplayer Web App",
+    shortDescription: "A play-money casino with private poker tables, heads-up Hold’em, and blackjack.",
+    fullDescription: "Casino Rooms brings solo practice and private multiplayer tables together in one play-money web app. Its lobby lets players choose a game, adjust table settings, or invite friends. An Insights view lets signed-in players filter eligible saved poker hands by opponent type and date range.",
+    image: "/casino-rooms-lobby.jpg",
+    screenshots: [{ src: "/casino-rooms-insights.jpg", alt: "Casino Rooms Insights view showing filters and the guest empty state" }],
+    problemStatement: "Solo practice and playing with friends call for different ways to get to a table.",
+    solution: "Organized the lobby around game modes and gave private poker tables a separate invite flow. Added an Insights view for eligible saved hands.",
+    techStack: ["Cloudflare Workers", "Multiplayer", "Web app"],
+    role: "Portfolio project",
+    outcomes: ["Private Texas Hold’em tables for 2–6 players", "Heads-up Hold’em against the computer and solo blackjack", "Play money only, with no purchase or cash value"],
+    links: { live: "https://casino-rooms.bohena3304.workers.dev/" },
+  },
+  {
     id: "solwill",
     title: "Solwill",
     type: "Web3",
@@ -257,41 +272,6 @@ export const PROJECTS: Project[] = [
   //     live: "https://www.chatpilot-agent.com/",
   //   },
   // },
-  // {
-  //   id: "sol-ball",
-  //   title: "Sol Ball",
-  //   type: "Web3 Game",
-  //   shortDescription:
-  //     "PvP online soccer arena where players bet on skill, not luck.",
-  //   fullDescription:
-  //     "Sol Ball is a real-time, Haxball-inspired multiplayer soccer game built on Solana. Players compete in fast-paced 3v3 matches, place skill-based bets on games, and receive instant on-chain payouts after each match. The platform combines smooth physics-based gameplay with transparent, trustless betting mechanics, creating a competitive experience where skill is the only deciding factor.",
-  //   image: "/metadata-preview-solball.png",
-  //   video: "/SolBallFinalWalkthrough.mp4",
-  //   problemStatement:
-  //     "Most online betting games rely on chance, opaque systems, or centralized control, leading to unfair outcomes, lack of transparency, and low trust among players.",
-  //   solution:
-  //     "Sol Ball introduces a skill-first multiplayer betting experience with server-authoritative gameplay and on-chain settlement. Matches are resolved purely by gameplay performance, while Solana smart contracts handle escrow, payouts, and revenue splits automatically and transparently.",
-  //   techStack: [
-  //     "Next.js",
-  //     "TypeScript",
-  //     "Solana",
-  //     "Privy",
-  //     "WebSockets",
-  //     "Node.js",
-  //     "PostgreSQL",
-  //     "TailwindCSS",
-  //   ],
-  //   role: "Founding Engineer",
-  //   outcomes: [
-  //     "Skill-based PvP betting with instant on-chain payouts",
-  //     "Transparent escrow and reward distribution via smart contracts",
-  //     "Low-latency real-time multiplayer gameplay",
-  //     "Scalable architecture for competitive online matches",
-  //   ],
-  //   links: {
-  //     live: "https://solball.vercel.app/",
-  //   },
-  // },
 
   // {
   //   id: "Motion-Studio",
@@ -361,30 +341,6 @@ export const PROJECTS: Project[] = [
   //   ],
   //   links: {
   //     live: "https://audit-desk.vercel.app/",
-  //   },
-  // },
-  // {
-  //   id: "rugs-fun",
-  //   title: "Rugs-Fun - On Chain Trading Game",
-  //   type: "WEB3",
-  //   shortDescription: "An adrenaline-fueled on-chain crash game for degens.",
-  //   fullDescription:
-  //     "Rugs-Fun is a real-time on-chain trading game where players must time their exit before the rug pulls. Built with WebSockets for ultra-low latency gameplay.",
-  //   image: "/Rugs-funv2-1.png",
-  //   video: "/rugsfun.mp4",
-  //   problemStatement:
-  //     "Existing on-chain games lacked real-time responsiveness and excitement.",
-  //   solution:
-  //     "Implemented a real-time WebSocket-based trading engine synced with on-chain logic.",
-  //   techStack: ["NextJS", "Typescript", "Node JS", "Web Sockets"],
-  //   role: "Lead Developer",
-  //   outcomes: [
-  //     "High player engagement",
-  //     "Smooth real-time multiplier updates",
-  //     "Secure on-chain fund handling",
-  //   ],
-  //   links: {
-  //     live: "#",
   //   },
   // },
   // {

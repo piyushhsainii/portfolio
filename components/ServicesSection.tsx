@@ -47,14 +47,14 @@ const ServicesSection: React.FC<{ standalone?: boolean; onShowWork?: () => void;
   const openSample = (title: string) => {
     if (title === "Creative Strategy & Campaigns") {
       if (onShowStrategy) onShowStrategy();
-      else window.location.href = "/?section=strategy";
+      else window.location.href = "/strandvale/index.html";
       return;
     }
     setSampleTitle(title);
     setSampleOpen(true);
   };
 
-  return <section id="services" className={standalone ? "pt-28 pb-24" : "scroll-mt-24"}>
+  return <section className={standalone ? "pt-28 pb-24" : "scroll-mt-24"}>
     <div className="mb-12 max-w-2xl">
       <p className="mb-4 text-xs font-bold uppercase tracking-[0.24em] text-zinc-500">Services</p>
       <h1 className="text-4xl font-semibold tracking-[-0.05em] text-black sm:text-6xl">Useful work, made to move.</h1>

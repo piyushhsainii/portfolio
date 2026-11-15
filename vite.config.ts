@@ -8,6 +8,9 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 3002,
       host: "0.0.0.0",
+      watch: {
+        ignored: ["**/rive/**/build/**", "**/rive/**/exports/**", "**/.tmp/**", "**/sites/**/dist/**"],
+      },
     },
     plugins: [react()],
     define: {

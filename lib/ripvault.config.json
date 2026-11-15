@@ -1,0 +1,189 @@
+{
+  "artboard": "PackReveal",
+  "stateMachine": "Reveal",
+  "imageSize": [
+    640,
+    960
+  ],
+  "openMs": 900,
+  "fastOpenMs": 300,
+  "fastRevealMs": 1340,
+  "tourHoldMs": 650,
+  "tiers": [
+    {
+      "id": 1,
+      "name": "COMMON",
+      "color": "A9ADB9",
+      "durationMs": 1800,
+      "infoMs": [
+        20,
+        160,
+        300
+      ],
+      "badgeMs": 840,
+      "bannerMs": 960,
+      "cardMs": 1580,
+      "particles": 3,
+      "halo": 0.05,
+      "scaleOvershoot": 1.015,
+      "rollDegrees": 0
+    },
+    {
+      "id": 2,
+      "name": "UNCOMMON",
+      "color": "6DDEA7",
+      "durationMs": 1950,
+      "infoMs": [
+        20,
+        160,
+        300
+      ],
+      "badgeMs": 880,
+      "bannerMs": 1040,
+      "cardMs": 1680,
+      "particles": 5,
+      "halo": 0.1,
+      "scaleOvershoot": 1.025,
+      "rollDegrees": 1
+    },
+    {
+      "id": 3,
+      "name": "RARE",
+      "color": "7FB9FF",
+      "durationMs": 2100,
+      "infoMs": [
+        20,
+        160,
+        300
+      ],
+      "badgeMs": 900,
+      "bannerMs": 1120,
+      "cardMs": 1760,
+      "particles": 7,
+      "halo": 0.15,
+      "scaleOvershoot": 1.035,
+      "rollDegrees": -1
+    },
+    {
+      "id": 4,
+      "name": "EPIC",
+      "color": "BD8BFA",
+      "durationMs": 2350,
+      "infoMs": [
+        20,
+        160,
+        300
+      ],
+      "badgeMs": 940,
+      "bannerMs": 1250,
+      "cardMs": 1900,
+      "particles": 9,
+      "halo": 0.2,
+      "scaleOvershoot": 1.045,
+      "rollDegrees": 2
+    },
+    {
+      "id": 5,
+      "name": "ULTIMATE",
+      "color": "F1C776",
+      "durationMs": 2650,
+      "infoMs": [
+        20,
+        160,
+        300
+      ],
+      "badgeMs": 1000,
+      "bannerMs": 1400,
+      "cardMs": 2100,
+      "particles": 12,
+      "halo": 0.25,
+      "scaleOvershoot": 1.045,
+      "rollDegrees": -2
+    },
+    {
+      "id": 6,
+      "name": "MYTHIC",
+      "color": "E9A8F2",
+      "durationMs": 3100,
+      "infoMs": [
+        20,
+        160,
+        300
+      ],
+      "badgeMs": 1060,
+      "bannerMs": 1530,
+      "cardMs": 2230,
+      "particles": 12,
+      "halo": 0.32,
+      "scaleOvershoot": 1.045,
+      "rollDegrees": 3
+    }
+  ],
+  "events": [
+    "pack_tear",
+    "slab_ready",
+    "tap_reveal",
+    "line_1",
+    "line_2",
+    "line_3",
+    "badge",
+    "banner",
+    "card_reveal",
+    "mythic_burst",
+    "complete"
+  ],
+  "easing": {
+    "move": [
+      0.22,
+      1,
+      0.36,
+      1
+    ],
+    "anticipation": [
+      0.4,
+      0,
+      0.2,
+      1
+    ]
+  },
+  "sound": {
+    "master": 0.09,
+    "voiceLimit": 12,
+    "cueDurationMs": 160,
+    "noiseMs": 130
+  },
+  "outcomes": [
+    {
+      "id": "sunforge",
+      "name": "Sunforge",
+      "packImage": "/ripvault/pack-1.png",
+      "cardImage": "/ripvault/card-1.png",
+      "year": "2026",
+      "category": "Original Art \u00b7 Sunforge",
+      "grade": "GEM MINT 10"
+    },
+    {
+      "id": "moonglass",
+      "name": "Moonglass",
+      "packImage": "/ripvault/pack-2.png",
+      "cardImage": "/ripvault/card-2.png",
+      "year": "2025",
+      "category": "Original Art \u00b7 Moonglass",
+      "grade": "MINT 9"
+    }
+  ],
+  "reducedOpenMs": 200,
+  "reducedRevealMs": 1340,
+  "prepareMs": 80,
+  "prepareTimeoutMs": 6000,
+  "particleLimit": 12,
+  "foilParticles": 8,
+  "shortInfoMs": [
+    20,
+    100,
+    180
+  ],
+  "shortBadgeMs": 470,
+  "shortBannerMs": 540,
+  "shortCardMs": 1120
+}

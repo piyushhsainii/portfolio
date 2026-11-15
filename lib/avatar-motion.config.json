@@ -1,0 +1,732 @@
+{
+  "global": {
+    "idleAfterMs": 1500,
+    "neutralSpring": [
+      100,
+      20
+    ],
+    "headLeadMs": 80,
+    "hoverEnter": 1,
+    "hoverExit": 1.2,
+    "hoverLeaveMs": 120,
+    "hoverRadiusX": 0.34,
+    "hoverRadiusY": 0.36,
+    "faceCenterY": 0.49,
+    "gazeRangePx": 280,
+    "gazeJump": 0.75,
+    "jumpBlinkCooldownMs": 850,
+    "doubleBlinkChance": 0.1,
+    "doubleBlinkGapMs": 110,
+    "expressionMs": 150,
+    "expressionCurve": [
+      0.22,
+      1,
+      0.36,
+      1
+    ],
+    "drift": 0.014,
+    "driftHz": [
+      0.19,
+      0.27
+    ],
+    "pupilTravel": 0.58,
+    "pupilInsetPx": 2,
+    "eyeWhite": [
+      47,
+      57
+    ],
+    "maxPupilRatio": 0.55,
+    "perEyeLagMs": 14,
+    "greetMs": 900,
+    "historyMs": 1200,
+    "maxDeltaMs": 100,
+    "plateOpenMs": 440,
+    "plateCloseMs": 440,
+    "plateAnticipationMs": 80,
+    "plateOpenAngle": 115,
+    "plateOvershootAngle": 120,
+    "platePerspective": 0.1,
+    "plateDipPx": 4,
+    "plateDepthPx": 6,
+    "plateCurve": [
+      0.4,
+      0,
+      0.2,
+      1
+    ],
+    "plateSettleCurve": [
+      0.22,
+      1,
+      0.36,
+      1
+    ],
+    "glassesPushMs": 550,
+    "reducedGain": 0.35,
+    "secondaryLimits": [
+      0.18,
+      5
+    ],
+    "secondaryYScale": 12,
+    "nodMs": 1800,
+    "moustacheHz": 0.8,
+    "randomizeRuntimeSeed": true,
+    "secondaryLagMs": 120,
+    "expressionAnticipationMs": 70
+  },
+  "characters": {
+    "Kratos": {
+      "eyeSpring": [
+        225,
+        30
+      ],
+      "headSpring": [
+        64,
+        16
+      ],
+      "secondarySpring": [
+        64,
+        16
+      ],
+      "gazeLagMs": 250,
+      "headLagMs": 80,
+      "gazeGain": 0.68,
+      "headDegrees": 2.5,
+      "eyeWhite": [
+        42,
+        43
+      ],
+      "pupilRatio": 0.35,
+      "dilation": 0,
+      "magnification": 1,
+      "blinkIntervalMs": [
+        5000,
+        8000
+      ],
+      "blinkMs": [
+        150,
+        60,
+        200
+      ],
+      "breathMs": 6500,
+      "breathAmount": 0.006,
+      "rollDegrees": 0.6,
+      "nodDegrees": 1.8,
+      "secondaryGain": 0.15,
+      "expressionMs": 180,
+      "seed": 401
+    },
+    "Iron Man": {
+      "eyeSpring": [
+        900,
+        60
+      ],
+      "headSpring": [
+        121,
+        22
+      ],
+      "secondarySpring": [
+        100,
+        20
+      ],
+      "gazeLagMs": 0,
+      "headLagMs": 80,
+      "gazeGain": 0.8,
+      "headDegrees": 3,
+      "eyeWhite": [
+        42,
+        48
+      ],
+      "pupilRatio": 0.44,
+      "dilation": 0,
+      "magnification": 1,
+      "blinkIntervalMs": [
+        3000,
+        5500
+      ],
+      "blinkMs": [
+        90,
+        40,
+        120
+      ],
+      "breathMs": 4000,
+      "breathAmount": 0.005,
+      "rollDegrees": 0.8,
+      "nodDegrees": 0,
+      "secondaryGain": 0.1,
+      "expressionMs": 150,
+      "seed": 902
+    },
+    "Batman": {
+      "eyeSpring": [
+        625,
+        50
+      ],
+      "headSpring": [
+        81,
+        18
+      ],
+      "secondarySpring": [
+        81,
+        13
+      ],
+      "gazeLagMs": 40,
+      "headLagMs": 80,
+      "gazeGain": 0.58,
+      "headDegrees": 2,
+      "eyeWhite": [
+        42,
+        43
+      ],
+      "pupilRatio": 0.4,
+      "dilation": 0,
+      "magnification": 1,
+      "blinkIntervalMs": [
+        4500,
+        7000
+      ],
+      "blinkMs": [
+        110,
+        50,
+        160
+      ],
+      "breathMs": 8000,
+      "breathAmount": 0.004,
+      "rollDegrees": 0.3,
+      "nodDegrees": 0,
+      "secondaryGain": 0.4,
+      "secondaryLagMs": 100,
+      "expressionMs": 180,
+      "seed": 703
+    },
+    "Milo": {
+      "eyeSpring": [
+        1600,
+        80
+      ],
+      "headSpring": [
+        196,
+        28
+      ],
+      "secondarySpring": [
+        144,
+        13
+      ],
+      "gazeLagMs": 0,
+      "headLagMs": 80,
+      "gazeGain": 1,
+      "headDegrees": 4,
+      "eyeWhite": [
+        47,
+        57
+      ],
+      "pupilRatio": 0.44,
+      "dilation": 0.09,
+      "magnification": 1,
+      "blinkIntervalMs": [
+        2500,
+        5000
+      ],
+      "blinkMs": [
+        90,
+        40,
+        120
+      ],
+      "breathMs": 4000,
+      "breathAmount": 0.015,
+      "rollDegrees": 2,
+      "nodDegrees": 0,
+      "secondaryGain": 1,
+      "hopPx": 10,
+      "convergence": 0.18,
+      "expressionMs": 120,
+      "seed": 310
+    },
+    "Juno": {
+      "eyeSpring": [
+        900,
+        60
+      ],
+      "headSpring": [
+        144,
+        24
+      ],
+      "secondarySpring": [
+        100,
+        11
+      ],
+      "gazeLagMs": 10,
+      "headLagMs": 80,
+      "gazeGain": 0.85,
+      "headDegrees": 3.5,
+      "eyeWhite": [
+        47,
+        57
+      ],
+      "pupilRatio": 0.45,
+      "dilation": 0.025,
+      "magnification": 1,
+      "blinkIntervalMs": [
+        3000,
+        6000
+      ],
+      "blinkMs": [
+        90,
+        40,
+        120
+      ],
+      "breathMs": 4000,
+      "breathAmount": 0.015,
+      "rollDegrees": 4.5,
+      "nodDegrees": 0,
+      "secondaryGain": 0.8,
+      "browLagMs": 90,
+      "expressionMs": 160,
+      "seed": 512
+    },
+    "Otis": {
+      "eyeSpring": [
+        400,
+        40
+      ],
+      "headSpring": [
+        100,
+        20
+      ],
+      "secondarySpring": [
+        81,
+        12
+      ],
+      "gazeLagMs": 60,
+      "headLagMs": 80,
+      "gazeGain": 0.8,
+      "headDegrees": 2.5,
+      "eyeWhite": [
+        47,
+        57
+      ],
+      "pupilRatio": 0.44,
+      "dilation": 0,
+      "magnification": 1.15,
+      "blinkIntervalMs": [
+        4000,
+        7000
+      ],
+      "blinkMs": [
+        130,
+        50,
+        170
+      ],
+      "breathMs": 6000,
+      "breathAmount": 0.008,
+      "rollDegrees": 1.4,
+      "nodDegrees": 0,
+      "secondaryGain": 0.3,
+      "glassesIntervalMs": [
+        8000,
+        12000
+      ],
+      "glassesSpring": [
+        64,
+        16
+      ],
+      "glassesDownPx": 8,
+      "glassesNearPx": 5,
+      "moustacheDegrees": 2.5,
+      "expressionMs": 180,
+      "seed": 617
+    }
+  },
+  "polish": {
+    "lightSpring": [
+      144,
+      24
+    ],
+    "hotspotSpring": [
+      81,
+      18
+    ],
+    "lightNeutral": [
+      -0.35,
+      -0.45
+    ],
+    "lightRange": [
+      0.6,
+      0.6
+    ],
+    "headLightCompensation": 0.06,
+    "sheenTravel": [
+      72,
+      44
+    ],
+    "sheenPeak": 0.24,
+    "hotspotTravel": [
+      31,
+      36
+    ],
+    "hotspotOpacity": 0.22,
+    "reflectionTravel": [
+      34,
+      37
+    ],
+    "reflectionOpacity": 0.35,
+    "environmentTravelPx": 12,
+    "environmentDriftPx": 2,
+    "environmentPeriodMs": 9000,
+    "lightZ": 1.35,
+    "facetAmbient": 0.15,
+    "facetDiffuse": 0.85,
+    "facetOpacity": 0.2,
+    "facetNormals": {
+      "Left": [
+        -0.72,
+        0,
+        0.69
+      ],
+      "Right": [
+        0.72,
+        0,
+        0.69
+      ],
+      "Brow": [
+        0,
+        -0.65,
+        0.76
+      ],
+      "Jaw": [
+        0,
+        0.65,
+        0.76
+      ]
+    },
+    "rimBase": 0.025,
+    "rimGain": 0.2,
+    "skinRimGain": 0.075,
+    "jawShadeBase": 0.1,
+    "jawShadeGain": 0.17,
+    "aoShiftPx": 3,
+    "contactHeightPx": 12,
+    "contactScaleGain": 0.14,
+    "glintWidth": 0.24,
+    "glintThreshold": 0.8,
+    "glintCooldownMs": 1100,
+    "glintMs": 360,
+    "glintCurve": [
+      [
+        0,
+        0
+      ],
+      [
+        70,
+        0
+      ],
+      [
+        110,
+        1
+      ],
+      [
+        180,
+        0.3
+      ],
+      [
+        360,
+        0
+      ]
+    ],
+    "anticipationMs": 70,
+    "clickWindowMs": 240,
+    "spinMs": 680,
+    "spinDegrees": 360,
+    "spinCurve": [
+      [
+        0,
+        0
+      ],
+      [
+        70,
+        -0.04
+      ],
+      [
+        150,
+        0.02
+      ],
+      [
+        560,
+        1.025
+      ],
+      [
+        680,
+        1
+      ]
+    ],
+    "flashCurve": [
+      [
+        0,
+        0
+      ],
+      [
+        70,
+        0
+      ],
+      [
+        90,
+        1
+      ],
+      [
+        125,
+        0.35
+      ],
+      [
+        165,
+        0.8
+      ],
+      [
+        280,
+        0
+      ]
+    ],
+    "flickerCurve": [
+      [
+        0,
+        0
+      ],
+      [
+        70,
+        0
+      ],
+      [
+        85,
+        0.8
+      ],
+      [
+        105,
+        0.2
+      ],
+      [
+        135,
+        1
+      ],
+      [
+        210,
+        0
+      ]
+    ],
+    "funCooldownMs": {
+      "Kratos": 12000,
+      "Iron Man": 1000,
+      "Batman": 9000,
+      "Milo": 1800,
+      "Juno": 7000,
+      "Otis": 8500
+    },
+    "kratosNear": 0.88,
+    "kratosDwellMs": 450,
+    "kratosChance": 0.3,
+    "kratosNodDegrees": 2.8,
+    "nodCurve": [
+      [
+        0,
+        0
+      ],
+      [
+        70,
+        -0.12
+      ],
+      [
+        300,
+        1
+      ],
+      [
+        570,
+        -0.08
+      ],
+      [
+        820,
+        0
+      ]
+    ],
+    "miloSpeedPxS": 1000,
+    "miloNearRadius": 1.65,
+    "hairWiggleDegrees": 6,
+    "wiggleCurve": [
+      [
+        0,
+        0
+      ],
+      [
+        70,
+        -0.2
+      ],
+      [
+        160,
+        1
+      ],
+      [
+        280,
+        -0.55
+      ],
+      [
+        430,
+        0.22
+      ],
+      [
+        620,
+        0
+      ]
+    ],
+    "junoDwellMs": 900,
+    "junoStillMs": 450,
+    "winkCurve": [
+      [
+        0,
+        0
+      ],
+      [
+        70,
+        0
+      ],
+      [
+        160,
+        1
+      ],
+      [
+        260,
+        1
+      ],
+      [
+        420,
+        0
+      ]
+    ],
+    "curlWaveDegrees": 7,
+    "curlStaggerMs": 45,
+    "otisDwellMs": 2800,
+    "squintCurve": [
+      [
+        0,
+        0
+      ],
+      [
+        70,
+        0
+      ],
+      [
+        260,
+        1
+      ],
+      [
+        900,
+        0.7
+      ],
+      [
+        1250,
+        0
+      ]
+    ],
+    "squintPx": 5,
+    "batmanIdleMs": 4000,
+    "batmanAwayMs": 1500,
+    "batmanAwayX": -0.65,
+    "batmanAwayY": 0.1,
+    "batmanReturnSpring": [
+      625,
+      50
+    ],
+    "socialIntervalMs": [
+      10000,
+      18000
+    ],
+    "socialHoldMs": 1400,
+    "socialDelayMs": 180,
+    "socialGazeGain": 0.48,
+    "socialFarRadius": 2.5,
+    "pupilSpecularPx": [
+      2.4,
+      2.0
+    ],
+    "pupilSpecularSize": 3.4,
+    "wetEdgeOpacity": 0.24,
+    "blushOpacity": 0.18,
+    "eyeGlowBase": 0.16,
+    "eyeGlowGain": 0.7,
+    "eyeGlowWiden": 0.16,
+    "hingeBracketColor": "665745",
+    "hingePinColor": "C7B18A",
+    "hingeShadowOpacity": 0.35,
+    "surfaceCurve": [
+      0.4,
+      0,
+      0.2,
+      1
+    ],
+    "speedDecayMs": 120,
+    "batmanReturnMs": 350,
+    "glintCenters": [
+      -0.55,
+      0.55
+    ],
+    "hopHeightCurve": [
+      [
+        0,
+        0
+      ],
+      [
+        70,
+        0.3
+      ],
+      [
+        220,
+        -1
+      ],
+      [
+        400,
+        0.1
+      ],
+      [
+        550,
+        0
+      ]
+    ]
+  },
+  "anatomy": {
+    "earSpring": [
+      144,
+      22
+    ],
+    "earLagMs": 55,
+    "earGain": 0.09,
+    "earMaxDegrees": 2.2,
+    "hairMaxDegrees": 3.5,
+    "hairMaxLiftPx": 1.5,
+    "hairGain": {
+      "Milo": 0.22,
+      "Juno": 0.18,
+      "Otis": 0.09,
+      "Kratos": 0,
+      "Iron Man": 0.04,
+      "Batman": 0
+    },
+    "curlSprings": [
+      [
+        121,
+        13
+      ],
+      [
+        100,
+        12
+      ],
+      [
+        81,
+        11
+      ]
+    ],
+    "upperLidInsetPx": {
+      "Milo": 5,
+      "Juno": 6,
+      "Otis": 7,
+      "Kratos": 8,
+      "Iron Man": 5,
+      "Batman": 4
+    },
+    "lowerLidInsetPx": 2
+  }
+}

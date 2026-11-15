@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@rive-app/react-webgl2": "^4.38.0",
     "@types/react": "^19.2.14",
     "@vercel/analytics": "^1.6.1",
     "install": "^0.13.0",
