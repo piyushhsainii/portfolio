@@ -23,7 +23,7 @@ const ALL_PROJECTS: Project[] = [
       "Browser-based floor plan editor with a live, synced 3D preview — draw a wall, watch it appear in 3D instantly, then walk through the space before anything's built.",
     fullDescription:
       "Built a node-based floor plan editor where every wall, door, window, and stair is real geometry the moment it's drawn — rendered live in a resizable split view next to the 2D canvas, with no re-modeling or export step. Layered in a materials system (60+ finishes across walls, floors, doors, and furniture), a first-person Walk Mode for exploring the space at eye level, and shareable links so clients can open the model on any device with no plugin.",
-    image: "/roomsketch-preview.png",
+    image: "/roomsketch-hero.png",
     video: "/roomsketch-launch.mp4",
     problemStatement:
       "Turning a floor plan into something a client can actually picture usually means stitching together a CAD tool, a separate 3D renderer, and a lot of manual re-modeling every time a wall moves. There's no single tool where the 2D plan and the 3D model stay in sync as you draw, and walking through the space before it's built typically means a completely separate rendering pipeline.",
