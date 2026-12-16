@@ -1,5 +1,5 @@
 import { Project, Experience, Achievement } from "./types";
-export const PROJECTS: Project[] = [
+const ALL_PROJECTS: Project[] = [
   {
     id: "invitepost",
     title: "InvitePost",
@@ -448,6 +448,9 @@ export const PROJECTS: Project[] = [
   //   },
   // },
 ];
+
+// Keep hidden projects available in source without listing them in the portfolio.
+export const PROJECTS = ALL_PROJECTS.filter((project) => project.id !== "casino-rooms");
 
 export const EXPERIENCES: Experience[] = [
   {
