@@ -1,6 +1,8 @@
 import React from "react";
 import AdCreativeCaseStudy from "./AdCreativeCaseStudy";
 
+const showAdCreativeCaseStudy = false;
+
 const designProjects = [
   {
     name: "Aether",
@@ -75,7 +77,7 @@ const DesignWorkSection: React.FC = () => (
       </div>
     </section>
 
-    <AdCreativeCaseStudy />
+    {showAdCreativeCaseStudy && <AdCreativeCaseStudy />}
   </div>
 );
 

@@ -1,14 +1,15 @@
 import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Github, Mail } from "lucide-react";
 import { Project } from "./types";
-import { PROJECTS, USER_DATA } from "./constants";
+import { EXPERIENCES, PROJECTS, USER_DATA } from "./constants";
 import ProjectModal from "./components/ProjectModal";
 import WorkProjectsSection from "./components/WorkProjectsSection";
-import ServicesSection from "./components/ServicesSection";
+import ExperienceItem from "./components/ExperienceItem";
 import DesignWorkSection from "./components/DesignWorkSection";
 import CreativeStrategySection from "./components/CreativeStrategySection";
 
-const panels = [["work", "Work"], ["services", "What I do"], ["design", "Design"]] as const;
+const showStrandvaleCaseStudy = false;
+const panels = [["projects", "Projects"], ["work", "Work"], ["design", "Design"]] as const;
 type PortfolioPanel = typeof panels[number][0];
 const InteractiveLight = lazy(() => import("./components/InteractiveLight"));
 const BrandCaseStudyHero = lazy(() => import("./components/BrandCaseStudyHero"));
@@ -19,7 +20,7 @@ const RipVaultReveal = lazy(() => import("./components/RipVaultReveal"));
 
 const App: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [activePanel, setActivePanel] = useState<PortfolioPanel>("work");
+  const [activePanel, setActivePanel] = useState<PortfolioPanel>("projects");
   const handleProjectClick = useCallback((project: Project) => setSelectedProject(project), []);
   const closeProjectModal = useCallback(() => setSelectedProject(null), []);
   const scrollArea = useRef<HTMLElement>(null);
@@ -39,7 +40,7 @@ const App: React.FC = () => {
     const sync = () => {
       area.style.setProperty("--section-offset", `${nav.offsetHeight + 30}px`);
       const boundary = nav.getBoundingClientRect().bottom + 40;
-      let current: PortfolioPanel = "work";
+      let current: PortfolioPanel = "projects";
       for (const [id] of panels) {
         if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= boundary) current = id;
       }
@@ -85,31 +86,27 @@ const App: React.FC = () => {
     return <main style={{ minHeight: "100vh", background: "#050309", color: "#c6b6dd", display: "grid", alignContent: "center" }}><Suspense fallback={<p style={{ textAlign: "center" }}>Loading light…</p>}><InteractiveLight /></Suspense><p style={{ textAlign: "center", fontSize: 13, padding: "24px" }}>Move your pointer across the light · Built in Rive <a href="/" style={{ marginLeft: 24, color: "#a992d0" }}>Back to portfolio ↗</a></p></main>;
   }
 
-  if (window.location.pathname === "/services") {
-    return <div className="min-h-screen bg-white"><main className="mx-auto max-w-6xl px-6"><ServicesSection standalone /></main><footer className="mx-auto max-w-6xl border-t border-zinc-200 px-6 py-10 text-sm text-zinc-500"><a href="/">← Back to portfolio</a></footer></div>;
-  }
-
   return (
     <div className="portfolio-shell min-h-screen bg-white text-zinc-950 lg:h-screen lg:overflow-hidden">
-      <div className="mx-auto grid min-h-screen max-w-[1720px] grid-cols-1 lg:h-screen lg:grid-cols-[minmax(360px,0.76fr)_minmax(0,1.55fr)]">
-        <aside className="relative flex flex-col border-b border-zinc-200 px-7 py-8 sm:px-10 lg:h-screen lg:border-b-0 lg:border-r lg:px-12 lg:py-9 xl:px-16">
+      <div className="portfolio-grid mx-auto grid min-h-screen max-w-[1720px] grid-cols-1 lg:h-screen lg:grid-cols-[minmax(360px,0.76fr)_minmax(0,1.55fr)]">
+        <aside className="portfolio-intro relative flex flex-col border-b border-zinc-200 px-7 py-8 sm:px-10 lg:h-screen lg:border-b-0 lg:border-r lg:px-12 lg:py-9 xl:px-16">
           <div className="flex items-center justify-end gap-2 text-xs font-medium text-zinc-600"><span className="h-2.5 w-2.5 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,0.1)]" />Available for select projects</div>
 
-          <div className="my-12 sm:my-16 lg:my-auto lg:py-12">
+          <div className="portfolio-intro-body my-12 sm:my-16 lg:my-auto lg:py-12">
             <img src={USER_DATA.avatarUrl} alt={USER_DATA.name} className="mb-5 h-[76px] w-[76px] rounded-full border border-zinc-200 bg-zinc-100 object-cover" />
             <p className="text-xl font-semibold tracking-tight">{USER_DATA.name}</p>
             <a href={USER_DATA.contact.x} target="_blank" rel="noreferrer" className="mt-1 inline-block text-sm text-zinc-500 transition hover:text-black">@piyushsainii</a>
 
-            <h1 className="mt-9 max-w-xl text-[clamp(2rem,4vw,3.35rem)] leading-[1.08] tracking-[-0.055em] text-zinc-500">I build <span className="font-semibold text-zinc-950">products and websites</span> that turn good ideas into things people love using.</h1>
-            <p className="mt-6 max-w-lg text-[15px] leading-7 text-zinc-600">I bring design, engineering, and creative strategy together—from useful products and polished websites to research-led campaigns that give brands a clear direction.</p>
+            <h1 className="portfolio-intro-title mt-9 max-w-xl text-[clamp(2rem,4vw,3.35rem)] leading-[1.08] tracking-[-0.055em] text-zinc-500">I build <span className="font-semibold text-zinc-950">products and websites</span> that turn good ideas into things people love using.</h1>
+            <p className="portfolio-intro-description mt-6 max-w-lg text-[15px] leading-7 text-zinc-600">I bring design, engineering, and creative strategy together—from useful products and polished websites to research-led campaigns that give brands a clear direction.</p>
 
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="portfolio-intro-actions mt-7 flex flex-wrap gap-3">
               <a href="https://calendly.com/sainipiyush8860/bizpilot-demo" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-zinc-700">Book my call <ArrowUpRight size={16} /></a>
-              <a href="#work" onClick={(event) => { event.preventDefault(); goTo("work"); }} className="inline-flex items-center gap-2 rounded-full bg-zinc-100 px-5 py-3 text-sm font-semibold text-zinc-800 transition hover:bg-zinc-200">Explore work <ArrowDown size={15} /></a>
+              <a href="#projects" onClick={(event) => { event.preventDefault(); goTo("projects"); }} className="inline-flex items-center gap-2 rounded-full bg-zinc-100 px-5 py-3 text-sm font-semibold text-zinc-800 transition hover:bg-zinc-200">Explore projects <ArrowDown size={15} /></a>
             </div>
           </div>
 
-          <div className="mt-auto pb-3">
+          <div className="portfolio-intro-contact mt-auto pb-3">
             <h2 className="text-lg font-semibold tracking-tight">Have a project in mind? Let’s chat.</h2>
             <div className="mt-4 flex flex-wrap gap-2">
               <a href={USER_DATA.contact.x} target="_blank" rel="noreferrer" className="rounded-full bg-zinc-100 px-4 py-2 text-sm text-zinc-700 transition hover:bg-zinc-200">X / Twitter</a>
@@ -131,14 +128,25 @@ const App: React.FC = () => {
               ))}
             </nav>
           </div>
-          <section id="work" className="pb-16" style={{ scrollMarginTop: "var(--section-offset, 110px)" }}><div id="projects"><WorkProjectsSection projects={PROJECTS} onProjectClick={handleProjectClick} shouldAnimateOnMount /></div></section>
-          <section id="services" className="border-t border-zinc-200 py-12" style={{ scrollMarginTop: "var(--section-offset, 110px)" }}><ServicesSection onShowWork={() => goTo("work")} onShowStrategy={() => { const study = document.querySelector<HTMLDetailsElement>("#strandvale-case-study"); if (study) study.open = true; goTo("strandvale-case-study"); }} /></section>
+          <section id="projects" className="pb-16" style={{ scrollMarginTop: "var(--section-offset, 110px)" }}>
+            <WorkProjectsSection projects={PROJECTS} onProjectClick={handleProjectClick} shouldAnimateOnMount />
+          </section>
+          <section id="work" className="border-t border-zinc-200 py-12" style={{ scrollMarginTop: "var(--section-offset, 110px)" }}>
+            <h2 className="mb-7 text-3xl font-semibold tracking-[-0.04em] text-zinc-950 sm:text-4xl">Work experience</h2>
+            <ol className="max-w-3xl space-y-4">
+              {EXPERIENCES.map((experience) => (
+                <li key={experience.id}>
+                  <ExperienceItem experience={experience.id === "e1" ? { ...experience, duration: "Current" } : experience} />
+                </li>
+              ))}
+            </ol>
+          </section>
           <section id="design" className="border-t border-zinc-200 py-12" style={{ scrollMarginTop: "var(--section-offset, 110px)" }}>
             <DesignWorkSection />
-            <details id="strandvale-case-study" className="mt-12 border-t border-zinc-200 pt-6" style={{ scrollMarginTop: "var(--section-offset, 110px)" }}>
+            {showStrandvaleCaseStudy && <details id="strandvale-case-study" className="mt-12 border-t border-zinc-200 pt-6" style={{ scrollMarginTop: "var(--section-offset, 110px)" }}>
               <summary className="cursor-pointer text-lg font-semibold">STRANDVALE creative case study</summary>
               <div className="mt-6"><CreativeStrategySection /></div>
-            </details>
+            </details>}
           </section>
           <footer className="border-t border-zinc-200 py-8 text-sm text-zinc-500">{USER_DATA.name} · Building products and websites with care.</footer>
         </main>

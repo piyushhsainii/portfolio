@@ -1,141 +1,128 @@
-import React from 'react';
-import { Project } from '../types';
+import React, { useEffect, useRef } from "react";
+import { ArrowUpRight, X } from "lucide-react";
+import { Project } from "../types";
 
 interface ProjectModalProps {
   project: Project | null;
   onClose: () => void;
 }
 
+const titleStyle = "text-base font-semibold leading-snug tracking-[-0.02em] text-zinc-950";
+const bodyStyle = "text-[14px] leading-[1.55] text-zinc-700";
+const focusStyle = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600";
+
 const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const projectId = project?.id;
+
+  useEffect(() => {
+    const element = dialog.current;
+    if (projectId && element && !element.open) element.showModal();
+    return () => { if (element?.open) element.close(); };
+  }, [projectId]);
+
   if (!project) return null;
 
+  const sections = [
+    { title: "Overview", text: project.fullDescription },
+    { title: "Problem statement", text: project.problemStatement },
+    { title: "Solution & approach", text: project.solution },
+  ];
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 transition-opacity duration-200">
-      <div
-        className="absolute inset-0 bg-zinc-900/50 backdrop-blur-sm"
-        onClick={onClose}
-      />
-
-      <div className="relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-[28px] border border-zinc-200 bg-[#f4f4f2] font-sans shadow-[0_30px_80px_-24px_rgba(0,0,0,0.45)]">
-        {/* Header */}
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-zinc-200 bg-[#f4f4f2]/95 p-6 backdrop-blur-md">
-          <div className="flex items-center gap-3">
-            <span className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-zinc-500">
-              {project.type}
-            </span>
-            <h2 className="text-2xl font-semibold tracking-[-0.04em] text-black">{project.title}</h2>
+    <dialog
+      ref={dialog}
+      aria-labelledby="portfolio-project-title"
+      onCancel={(event) => { event.preventDefault(); onClose(); }}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
+      className="m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-[1320px] overflow-hidden rounded-3xl border border-zinc-200 bg-white p-0 text-zinc-950 shadow-2xl backdrop:bg-zinc-950/55 backdrop:backdrop-blur-sm sm:w-[calc(100%-3rem)]"
+    >
+      <div className="flex max-h-[92dvh] min-h-0 flex-col">
+        <header className="flex shrink-0 items-center justify-between gap-4 border-b border-zinc-200 px-5 py-4 sm:px-7">
+          <div className="min-w-0">
+            <p className="mb-0.5 text-xs font-medium leading-tight text-zinc-600">{project.type}</p>
+            <h2 id="portfolio-project-title" className="break-words text-xl font-semibold leading-tight tracking-[-0.035em] sm:text-[26px]">
+              {project.title}
+            </h2>
           </div>
-          <button
-            onClick={onClose}
-            className="rounded-full border border-zinc-200 bg-white p-2 text-zinc-500 transition hover:border-black hover:text-black"
-          >
-            <svg className="w-5 h-5 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
+          <button type="button" aria-label="Close project details" onClick={onClose}
+            className={"inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-zinc-200 bg-zinc-50 text-zinc-700 transition hover:border-zinc-400 hover:bg-zinc-100 hover:text-zinc-950 " + focusStyle}>
+            <X size={19} aria-hidden="true" />
           </button>
-        </div>
+        </header>
 
-        {/* Content */}
-        <div className="space-y-8 overflow-y-auto p-6 sm:p-8">
-          {/* Media Preview */}
-          <div className="overflow-hidden rounded-[24px] border border-zinc-200 bg-zinc-100">
-            {project.video ? (
-              <video
-                src={project.video}
-                controls
-                autoPlay
-                muted
-                loop
-                className="w-full h-auto aspect-video object-cover"
-              />
-            ) : (
-              <img
-                src={project.image}
-                alt={project.title}
-                className={`w-full h-auto aspect-video ${project.id === "roomsketch" ? "bg-zinc-100 object-contain" : "object-cover"}`}
-              />
-            )}
+        <div data-project-detail-split className="grid min-h-0 grid-cols-1 overflow-y-auto overscroll-contain lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:overflow-hidden">
+          <div data-project-detail-media className="min-w-0 space-y-4 bg-[#eff0f2] p-4 sm:p-6 lg:overflow-y-auto lg:overscroll-contain">
+            <div className="overflow-hidden rounded-2xl border border-zinc-300 bg-zinc-950">
+              {project.video ? (
+                <video key={project.video} src={project.video} poster={project.image} aria-label={project.title + " video"}
+                  controls autoPlay muted loop playsInline preload="metadata"
+                  className="block aspect-video w-full object-contain" />
+              ) : (
+                <img src={project.image} alt={project.title}
+                  className="block aspect-video w-full bg-zinc-100 object-contain" />
+              )}
+            </div>
+            {project.screenshots?.map(({ src, alt }) => (
+              <img key={src} src={src} alt={alt} loading="lazy"
+                className="block h-auto w-full rounded-2xl border border-zinc-300 bg-white" />
+            ))}
           </div>
 
-          {project.screenshots?.map(({ src, alt }) => (
-            <img key={src} src={src} alt={alt} loading="lazy" className="w-full rounded-[24px] border border-zinc-200" />
-          ))}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="md:col-span-2 space-y-8">
-              <section className="rounded-[24px] border border-zinc-200 bg-white p-6">
-                <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Overview</h3>
-                <p className="text-sm leading-7 text-zinc-600">{project.fullDescription}</p>
+          <div data-project-detail-text className="min-w-0 bg-white px-5 py-5 sm:px-7 sm:py-6 lg:overflow-y-auto lg:overscroll-contain">
+            {sections.filter(({ text }) => Boolean(text)).map(({ title, text }) => (
+              <section key={title} className="border-b border-zinc-200 pb-4 pt-4 first:pt-0">
+                <h3 className={titleStyle}>{title}</h3>
+                <p className={"mt-1.5 " + bodyStyle}>{text}</p>
               </section>
+            ))}
 
-              <section className="rounded-[24px] border border-zinc-200 bg-white p-6">
-                <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Problem Statement</h3>
-                <p className="text-sm leading-7 text-zinc-600">{project.problemStatement}</p>
-              </section>
-
-              <section className="rounded-[24px] border border-zinc-200 bg-white p-6">
-                <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Solution & Approach</h3>
-                <p className="text-sm leading-7 text-zinc-600">{project.solution}</p>
-              </section>
-
-              <section className="rounded-[24px] border border-zinc-200 bg-white p-6">
-                <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Key Outcomes</h3>
-                <ul className="space-y-1.5">
-                  {project.outcomes.map((outcome, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-zinc-700 text-sm">
-                      <span className="mt-1 text-black">•</span><span className="text-sm leading-6 text-zinc-600">{outcome}</span>
-                    </li>
-                  ))}
+            {project.outcomes.length > 0 && (
+              <section className="mt-5 rounded-xl border border-blue-200 bg-blue-50 p-4">
+                <h3 className="text-base font-semibold leading-snug tracking-[-0.02em] text-blue-950">Key outcomes</h3>
+                <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[14px] leading-[1.55] text-blue-950 marker:text-blue-700">
+                  {project.outcomes.map((outcome, index) => <li key={index}>{outcome}</li>)}
                 </ul>
               </section>
-            </div>
+            )}
 
-            <div className="space-y-4">
-              <section className="rounded-[24px] border border-zinc-200 bg-white p-6">
-                <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Tech Stack</h3>
-                <div className="flex flex-wrap gap-2">
-                  {project.techStack.map(tech => (
-                    <span key={tech} className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-xs font-medium text-zinc-600">
-                      {tech}
-                    </span>
-                  ))}
+            <dl className="mt-5 grid gap-4 rounded-xl border border-zinc-200 bg-zinc-50 p-4">
+              <div>
+                <dt className="text-xs font-medium text-zinc-600">Role</dt>
+                <dd className="mt-0.5 text-sm font-semibold leading-snug text-zinc-950">{project.role}</dd>
+              </div>
+              {project.techStack.length > 0 && (
+                <div>
+                  <dt className="text-xs font-medium text-zinc-600">Tech stack</dt>
+                  <dd className="mt-2 flex flex-wrap gap-1.5">
+                    {project.techStack.map((tech) => (
+                      <span key={tech} className="rounded-full border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-800">{tech}</span>
+                    ))}
+                  </dd>
                 </div>
-              </section>
+              )}
+            </dl>
 
-              <section className="rounded-[24px] border border-zinc-200 bg-white p-6">
-                <h3 className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-zinc-500">Role</h3>
-                <p className="text-sm font-semibold text-black">{project.role}</p>
-              </section>
-
-              <section className="space-y-3">
+            {(project.links.live || project.links.github) && (
+              <div className="mt-5 flex flex-wrap gap-2.5">
                 {project.links.live && (
-                  <a
-                    href={project.links.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center gap-2 rounded-full bg-black py-3 text-sm font-bold text-white transition hover:bg-zinc-800"
-                  >
-                    Live Demo
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
+                  <a href={project.links.live} target="_blank" rel="noopener noreferrer"
+                    className={"inline-flex min-h-10 items-center gap-2 rounded-full bg-zinc-950 px-4 py-2 text-sm font-semibold text-white transition hover:bg-zinc-800 " + focusStyle}>
+                    Live demo <ArrowUpRight size={15} aria-hidden="true" />
                   </a>
                 )}
                 {project.links.github && (
-                  <a
-                    href={project.links.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex w-full items-center justify-center gap-2 rounded-full border border-zinc-300 bg-white py-3 text-sm font-bold text-black transition hover:border-black"
-                  >
-                    GitHub Repo
+                  <a href={project.links.github} target="_blank" rel="noopener noreferrer"
+                    className={"inline-flex min-h-10 items-center gap-2 rounded-full border border-zinc-300 bg-white px-4 py-2 text-sm font-semibold text-zinc-950 transition hover:border-zinc-700 " + focusStyle}>
+                    GitHub repo <ArrowUpRight size={15} aria-hidden="true" />
                   </a>
                 )}
-              </section>
-            </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 };
 
