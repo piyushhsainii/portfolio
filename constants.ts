@@ -457,9 +457,9 @@ export const EXPERIENCES: Experience[] = [
     id: "e1",
     company: "Alace AI",
     role: "Full Stack Engineer",
-    duration: "Feb 2025 - Oct- 2025",
+    duration: "Mar 2025 - Oct 2025",
     summary:
-      "Driving the technical vision and core engineering for an AI-led ad-tech startup.",
+      "Drove the technical vision and core engineering for an AI-led ad-tech startup.",
     technologies: ["NextJS", "Typescript", "AI", "PostgreSQL"],
     logoUrl: "/Section1.png",
   },
@@ -467,7 +467,7 @@ export const EXPERIENCES: Experience[] = [
     id: "e2",
     company: "Dream Launch Studios",
     role: "Full Stack Developer",
-    duration: "Jan 2025 - Mar 2025",
+    duration: "Jan 2025 - Feb 2025",
     summary:
       "Delivered high-performance web solutions and MVPs for diverse clients.",
     technologies: ["React", "Node.js", "Solana", "Tailwind"],

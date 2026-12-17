@@ -136,7 +136,7 @@ const App: React.FC = () => {
             <ol className="max-w-3xl space-y-4">
               {EXPERIENCES.map((experience) => (
                 <li key={experience.id}>
-                  <ExperienceItem experience={experience.id === "e1" ? { ...experience, duration: "Current" } : experience} />
+                  <ExperienceItem experience={experience} />
                 </li>
               ))}
             </ol>
